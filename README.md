@@ -2,77 +2,66 @@
 
 # PawHaystack
 
-### An open pet-tracker concept built around Nordic nRF52840 and Bluetooth LE
+### A tiny, low-power pet tracker designed around Nordic nRF52840
 
-[![Project status](https://img.shields.io/badge/status-concept-orange)](#project-status)
-[![Target MCU](https://img.shields.io/badge/target-nRF52840-blue)](#goals)
-[![License](https://img.shields.io/badge/license-not%20selected-lightgrey)](#license)
+[![Target MCU](https://img.shields.io/badge/MCU-nRF52840-blue)](#design-targets)
+[![Wireless](https://img.shields.io/badge/radio-Bluetooth%20LE-blueviolet)](#design-targets)
+[![License](https://img.shields.io/badge/license-pending-lightgrey)](#license)
 
-**Small. Low-power. Hackable. Designed with pets in mind.**
+**Open by design. Small by intent. Made for curious pets and curious makers.**
 
 </div>
 
-> PawHaystack is an early-stage hardware and firmware project exploring a tiny, battery-powered BLE tracker for pets. The goal is to build in the open, document the trade-offs, and learn from the community.
+PawHaystack is a pet-tracker project focused on a compact Nordic nRF52840 device, coin-cell-class power, and open hardware and firmware. Its goal is to explore BLE-based, crowdsourced finding networks in a form factor made for a collar—with a design that makers can inspect, build on, and improve.
 
-## The idea
+Inspired by [OpenHaystack](https://github.com/seemoo-lab/openhaystack) and the open nRF52840 community, PawHaystack puts power consumption, privacy, repairability, and honest measurements at the center of the design.
 
-A compact custom tracker based on the **Nordic nRF52840**, with a coin-cell-sized power budget and a simple programming interface. We are exploring whether open firmware and carefully designed BLE advertisements can work with crowdsourced finding networks.
+## What we're building toward
 
-The project is inspired by [OpenHaystack](https://github.com/seemoo-lab/openhaystack) and community nRF52840 beacon work. Network compatibility is a research question—not a feature we claim is working today.
+- A compact BLE tracker based on the **Nordic nRF52840**.
+- A low-power advertising strategy for a **CR2032-class battery**.
+- A small PCB with a carefully designed RF path and antenna.
+- **SWD pogo pads** for straightforward programming and debugging.
+- Open firmware, hardware files, measurements, and build documentation.
+- Research into compatibility with crowdsourced finding networks, including Apple Find My and Google Find Hub where technically and legally supported.
 
-## Goals
+## Design targets
 
-- Design a compact nRF52840-based board and pet-safe enclosure.
-- Explore BLE advertising, privacy-preserving key handling, and low-power duty cycling.
-- Investigate coin-cell power, RF layout, antenna performance, and measurable battery life.
-- Keep programming and debugging simple with exposed SWD pogo pads.
-- Publish the design process, firmware, measurements, and lessons learned.
+| Area | Direction |
+| --- | --- |
+| Microcontroller | Nordic nRF52840 |
+| Radio | Bluetooth Low Energy beacon |
+| Power | Coin-cell-sized energy budget; measure real-world runtime |
+| Programming | SWD through compact pogo pads |
+| Form factor | Lightweight, compact, and suitable for a secure pet collar enclosure |
+| Priorities | Low power, privacy, open design, reproducible measurements |
 
-## How the concept could work
+These are design targets, not measured specifications. Battery life, range, size, and network support will depend on the final hardware, firmware, and tests.
+
+## How crowdsourced finding works
 
 ```text
 PawHaystack BLE beacon
         ↓
-Nearby participating phones receive an advertisement
+A nearby participating phone receives an advertisement
         ↓
-The finding network may relay an encrypted location report
+The network may relay an encrypted location report
         ↓
-The owner retrieves the report through that network
+The owner retrieves the report through the network
 ```
 
-The tag itself is envisioned as a **Bluetooth beacon**, not a GPS or cellular device. What networks can be used, and under what requirements, still needs investigation.
+The tracker is intended to be a **BLE beacon**, not a GPS or cellular device. Location updates depend on compatible participating phones being nearby and may be delayed or unavailable. Network integration is subject to each provider's technical requirements and policies; compatibility is not guaranteed.
 
-## Project status
+## Privacy and safety
 
-**Concept stage — no production-ready hardware or firmware yet.**
+Privacy-aware key handling and rotating identifiers are core design goals. The implementation must follow the requirements of whichever finding network is pursued; no network-specific behavior should be treated as supported until tested.
 
-- [ ] Review existing OpenHaystack and nRF52840 implementations.
-- [ ] Choose the initial firmware stack and define the privacy model.
-- [ ] Prototype BLE advertising and measure real current consumption.
-- [ ] Test coin-cell behavior, RF range, and antenna layouts.
-- [ ] Design a compact PCB with SWD programming pads.
-- [ ] Build and test a secure enclosure before any pet use.
+Crowdsourced BLE finding is not real-time GPS and must not be the only way you keep a pet safe or find them. Any enclosure must securely contain the battery and electronics and prevent chewing, opening, or swallowing. Coin cells are hazardous if swallowed.
 
-Apple Find My and Google Find Hub compatibility are **not guaranteed**. Their protocols, requirements, and access methods may change; any implementation must be evaluated against the applicable technical and privacy requirements.
+## Join the project
 
-## Safety and limitations
-
-Crowdsourced BLE finding is not GPS tracking and may not provide frequent or real-time updates. This project is experimental and must not be relied on to keep a pet safe or locate a lost animal. Coin cells are dangerous if swallowed; any future enclosure must secure the battery and prevent pets from chewing or opening the device.
-
-## Help shape it
-
-Ideas, technical discussion, and constructive feedback are welcome. Open an issue to discuss hardware, firmware, power measurements, privacy, or network compatibility. Please distinguish tested results from hypotheses so the project stays honest and useful.
+Have ideas for the RF design, firmware, power measurements, privacy model, or pet-safe enclosure? Open an issue to share them. Tested measurements and constructive discussion will help shape a useful, reproducible design.
 
 ## License
 
-The project is intended to be open source, but **a license has not been selected yet**. A license will be added before source code or hardware design files are published for reuse.
-
----
-
-## En español
-
-**PawHaystack** es un concepto de tracker BLE para mascotas basado en el nRF52840. La idea es investigar una placa pequeña y de bajo consumo, alimentada por una pila tipo moneda, con pads pogo para programar por SWD.
-
-El proyecto está en fase de concepto: todavía no hay firmware, placa ni compatibilidad confirmada con Apple Find My o Google Find Hub. El rastreo crowdsourced por Bluetooth no es GPS ni garantiza actualizaciones en tiempo real. La seguridad de la mascota y de la pila es prioritaria.
-
-¡Se agradecen ideas y comentarios en los issues! La licencia sigue pendiente y se elegirá antes de publicar archivos reutilizables.
+The project is intended to be open source. The license is **pending** and will be selected before publishing hardware or firmware files for reuse.
